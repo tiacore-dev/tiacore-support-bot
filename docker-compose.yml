@@ -9,6 +9,10 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    networks:
+      support_network:
+        aliases:
+          - redis-support
 
   bot:
     build: .
@@ -20,8 +24,15 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+    networks:
+      - support_network
     
 
 
 volumes:
   redis-data:
+
+
+networks:
+  support_network:
+    external: true
