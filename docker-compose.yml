@@ -16,12 +16,12 @@ services:
           - redis-support
 
   bot:
-    build: .
+    image: gloomylime/tiacore-support-bot:latest
     volumes:
       - .:/app  
     env_file:
       - .env
-    restart: always
+    restart: unless-stopped
     depends_on:
       redis:
         condition: service_healthy

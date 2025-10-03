@@ -14,7 +14,10 @@ def _key(support_msg_id: int) -> str:
 
 
 async def save_link(
-    support_msg_id: int, user_chat_id: int, user_message_id: int, header_message_id: Optional[int] = None
+    support_msg_id: int,
+    user_chat_id: int,
+    user_message_id: int,
+    header_message_id: Optional[int] = None,
 ) -> None:
     client = get_redis()
     key = _key(support_msg_id)

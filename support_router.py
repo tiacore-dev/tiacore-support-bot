@@ -30,7 +30,9 @@ async def support_reply_handler(message: types.Message, rtm: types.Message):
 async def close_ticket_cmd(message: types.Message, rtm: types.Message):
     ok = await close_link(rtm.message_id)
     if ok:
-        await message.reply("✅ Тикет закрыт. Новые реплаи на это сообщение игнорируются.")
+        await message.reply(
+            "✅ Тикет закрыт. Новые реплаи на это сообщение игнорируются."
+        )
     else:
         await message.reply("ℹ️ Тикет уже закрыт или не найден.")
 
